@@ -10,9 +10,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="{{ $settings['site_name'] ?? 'Aachho' }}">
     <link rel="manifest" href="/manifest.json">
-    <link rel="apple-touch-icon" href="{{ $settings['favicon_url'] ?? 'https://www.aachho.com/cdn/shop/files/unit-logo_32x32.png?v=1684735724' }}">
+    <link rel="apple-touch-icon" href="{{ $settings['favicon_url'] ?? '/images/favicon.png' }}">
     <title>{{ $settings['site_name'] ?? 'Aachho' }} — Handcrafted Ethnic &amp; Fusion Wear Online | Jaipur</title>
-    <link rel="icon" type="image/png" href="{{ $settings['favicon_url'] ?? 'https://www.aachho.com/cdn/shop/files/unit-logo_32x32.png?v=1684735724' }}">
+    <link rel="icon" type="image/png" href="{{ $settings['favicon_url'] ?? '/images/favicon.png' }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
@@ -2899,7 +2899,7 @@
             <div class="header-logo">
                 <h1>
                     <a href="/" onclick="return navigateSPA(event, 'home')">
-                        <img src="{{ $settings['logo_url'] ?? 'https://www.aachho.com/cdn/shop/files/aachho-logo-min.png?v=1748840123&width=440' }}" alt="Aachho Jaipur">
+                        <img src="{{ $settings['logo_url'] ?? '/images/logo.png' }}" alt="MDK Fashion">
                     </a>
                 </h1>
             </div>
@@ -3020,7 +3020,7 @@
     <div id="slideMenuBackdrop" class="drawer-backdrop" onclick="toggleSlideMenu(false)"></div>
     <aside id="slideMenuDrawer" class="slide-menu-drawer" aria-label="Website Slide Menu">
         <div class="slide-menu-header">
-            <img src="{{ $settings['logo_url'] ?? 'https://www.aachho.com/cdn/shop/files/aachho-logo-min.png?v=1748840123&width=440' }}" alt="Aachho" style="height:36px;">
+            <img src="{{ $settings['logo_url'] ?? '/images/logo.png' }}" alt="MDK Fashion" style="height:36px;">
             <button type="button" onclick="toggleSlideMenu(false)" style="background:none;border:none;font-size:22px;color:#404040;">&times;</button>
         </div>
 
@@ -4077,7 +4077,7 @@
     <nav class="mobile-bottom-nav" aria-label="Mobile Bottom Navigation">
         <button type="button" class="mobile-bottom-nav-item active" data-mob-nav="home" onclick="navigateView('home')">
             <span style="width:23px;height:23px;border-radius:50%;background:#e48e8e;display:inline-flex;align-items:center;justify-content:center;">
-                <img src="{{ $settings['favicon_url'] ?? 'https://www.aachho.com/cdn/shop/files/unit-logo_32x32.png?v=1684735724' }}" alt="Home" style="width:17px;height:17px;border-radius:50%;filter:brightness(1.15);">
+                <img src="{{ $settings['favicon_url'] ?? '/images/favicon.png' }}" alt="Home" style="width:17px;height:17px;border-radius:50%;filter:brightness(1.15);">
             </span>
             <span>HOME</span>
         </button>

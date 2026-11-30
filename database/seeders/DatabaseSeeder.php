@@ -80,8 +80,8 @@ HTML;
         $settings = [
             ['key' => 'site_name', 'value' => 'Aachho', 'group' => 'brand', 'label' => 'Brand Name', 'type' => 'text'],
             ['key' => 'company_name', 'value' => 'Aachho Jaipur Pvt. Ltd.', 'group' => 'brand', 'label' => 'Company Legal Name', 'type' => 'text'],
-            ['key' => 'logo_url', 'value' => 'https://www.aachho.com/cdn/shop/files/aachho-logo-min.png?v=1748840123&width=440', 'group' => 'brand', 'label' => 'Primary Logo URL', 'type' => 'url'],
-            ['key' => 'favicon_url', 'value' => 'https://www.aachho.com/cdn/shop/files/unit-logo_32x32.png?v=1684735724', 'group' => 'brand', 'label' => 'Favicon URL', 'type' => 'url'],
+            ['key' => 'logo_url', 'value' => '/images/logo.png', 'group' => 'brand', 'label' => 'Primary Logo URL', 'type' => 'url'],
+            ['key' => 'favicon_url', 'value' => '/images/favicon.png', 'group' => 'brand', 'label' => 'Favicon URL', 'type' => 'url'],
             ['key' => 'profile_icon_url', 'value' => 'https://cdn.shopify.com/s/files/1/2542/7564/files/people_26a8ed6b-823d-4d87-a43f-50891af4b705.png?v=1764652441', 'group' => 'brand', 'label' => 'Profile Trigger Icon URL', 'type' => 'url'],
             ['key' => 'rts_icon_url', 'value' => 'https://cdn.shopify.com/s/files/1/2542/7564/files/readytoship-icon-1.png?v=1775803194', 'group' => 'brand', 'label' => 'Ready To Ship Icon URL', 'type' => 'url'],
             ['key' => 'rating_badge_url', 'value' => 'https://cdn.shopify.com/s/files/1/2542/7564/files/star-count.png', 'group' => 'brand', 'label' => 'Collection Rating Badge URL', 'type' => 'url'],

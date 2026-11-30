@@ -10,13 +10,13 @@
     "theme_color": "#d97676",
     "icons": [
         {
-            "src": "https://www.aachho.com/cdn/shop/files/unit-logo_32x32.png?v=1684735724",
+            "src": "/images/favicon.png",
             "sizes": "192x192",
             "type": "image/png",
             "purpose": "any maskable"
         },
         {
-            "src": "https://www.aachho.com/cdn/shop/files/unit-logo_32x32.png?v=1684735724",
+            "src": "/images/favicon.png",
             "sizes": "512x512",
             "type": "image/png",
             "purpose": "any maskable"

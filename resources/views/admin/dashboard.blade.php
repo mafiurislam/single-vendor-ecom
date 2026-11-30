@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="manifest" href="/manifest.json">
     <title>Aachho Jaipur — Modern Admin Dashboard &amp; Storefront CMS</title>
-    <link rel="icon" type="image/png" href="{{ $settings['favicon_url'] ?? 'https://www.aachho.com/cdn/shop/files/unit-logo_32x32.png?v=1684735724' }}">
+    <link rel="icon" type="image/png" href="{{ $settings['favicon_url'] ?? '/images/favicon.png' }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
@@ -714,7 +714,7 @@
         <aside class="sidebar">
             <div class="sidebar-header">
                 <a href="{{ route('home') }}">
-                    <img src="{{ $settings['logo_url'] ?? 'https://www.aachho.com/cdn/shop/files/aachho-logo-min.png?v=1748840123&width=440' }}" alt="Aachho">
+                    <img src="{{ $settings['logo_url'] ?? '/images/logo.png' }}" alt="Aachho">
                 </a>
                 <span class="brand-pill">ADMIN PRO</span>
             </div>
