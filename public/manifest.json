@@ -1,0 +1,25 @@
+{
+    "name": "Aachho Jaipur — Handcrafted Ethnic & Fusion Wear App",
+    "short_name": "Aachho",
+    "description": "Shop authentic handcrafted Jaipur Suit Sets, Lehengas, Sarees, Dresses, Menswear & Juttis with 24-Hour Ready to Ship dispatch.",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#ffffff",
+    "theme_color": "#d97676",
+    "icons": [
+        {
+            "src": "https://www.aachho.com/cdn/shop/files/unit-logo_32x32.png?v=1684735724",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "https://www.aachho.com/cdn/shop/files/unit-logo_32x32.png?v=1684735724",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}
