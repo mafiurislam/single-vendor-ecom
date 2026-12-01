@@ -29,7 +29,18 @@ class StorefrontController extends Controller
 
     public function collection(Request $request, string $slug): View
     {
-        return $this->renderStorefront($request, 'collection', ['collectionSlug' => $slug]);
+        return $this->renderStorefront($request, 'collection', [
+            'collectionSlug' => $slug,
+            'searchQuery' => trim((string) $request->query('q', '')),
+        ]);
+    }
+
+    public function search(Request $request): View
+    {
+        return $this->renderStorefront($request, 'collection', [
+            'collectionSlug' => 'search',
+            'searchQuery' => trim((string) $request->query('q', '')),
+        ]);
     }
 
     public function product(Request $request, string $slug): View
@@ -626,8 +637,9 @@ class StorefrontController extends Controller
             'orders' => $orders,
             'currentUser' => Auth::user(),
             'initialView' => $initialView,
-            'initialCollectionSlug' => $routeParams['collectionSlug'] ?? 'suit-sets',
-            'initialProductSlug' => $routeParams['productSlug'] ?? 'maroon-blush-embroidered-georgette-suit-set',
+            'initialCollectionSlug' => $routeParams['collectionSlug'] ?? 'all',
+            'initialSearchQuery' => $routeParams['searchQuery'] ?? trim((string) $request->query('q', '')),
+            'initialProductSlug' => $routeParams['productSlug'] ?? ($products->first()?->slug ?? 'maroon-blush-embroidered-georgette-suit-set'),
             'initialOrderNumber' => $routeParams['orderNumber'] ?? ($orders->first()?->order_number ?? 'AAC-2026-90101'),
             'initialPageSlug' => $routeParams['pageSlug'] ?? 'contact-us',
             'openCartOnLoad' => $request->boolean('openCart') || $request->path() === 'cart',

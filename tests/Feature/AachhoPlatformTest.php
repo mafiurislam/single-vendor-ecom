@@ -19,34 +19,64 @@ class AachhoPlatformTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
-    public function test_homepage_renders_all_aachho_sections_and_real_products(): void
+    public function test_homepage_renders_only_five_top_categories_real_products_and_clean_cards(): void
     {
         $response = $this->get('/');
 
         $response->assertOk();
         $response->assertSee('Aachho');
-        $response->assertSee('Tejal Baby Pink Embroidered Chanderi Aangi Lehenga Set');
+        $response->assertSee('Boys Classic White Cotton Summer T-Shirt');
         $response->assertSee('Maroon Blush Embroidered Georgette Suit Set');
         $response->assertSee('Rewari Pink Handcrafted Pure Organza Saree');
+        $response->assertSee('Girls Floral Chiffon Summer Midi Frock Dress');
+        $response->assertSee('Kids Warm Mustard Knitted Winter Sweater');
         $response->assertDontSee('Black-Friday-1.png');
         $response->assertDontSee('new-arrival_68b918dd-efcb-4e3e-993b-2d08278645e9.png');
         $response->assertSee('homepageCategoryCirclesSection');
         $response->assertSee('homepageCategoryCirclesTrack');
         $response->assertSee('heroBannerCarouselSection');
         $response->assertSee('heroBannerSliderTrack');
-        $response->assertSee('New Arrivals — Handcrafted Jaipur Couture');
+        $response->assertSee('All Collections — Boys, Women&#039;s, Girls &amp; Kids', false);
         $response->assertSee('stepHeroBannerSlide(-1)');
         $response->assertSee('stepHeroBannerSlide(1)');
         $response->assertSee('Royal_Banner-1.png');
+
+        // Strictly 5 top categories exist in order: All, Boys, Women's, Girls, Kids
+        $slugs = Category::query()->orderBy('sort_order')->pluck('slug')->all();
+        $this->assertSame(['all', 'boys', 'womens', 'girls', 'kids'], $slugs);
+
+        // Each product category has 10-15 seeded products (total 50)
+        $this->assertSame(13, Product::query()->whereHas('category', fn ($q) => $q->where('slug', 'boys'))->count());
+        $this->assertSame(13, Product::query()->whereHas('category', fn ($q) => $q->where('slug', 'womens'))->count());
+        $this->assertSame(12, Product::query()->whereHas('category', fn ($q) => $q->where('slug', 'girls'))->count());
+        $this->assertSame(12, Product::query()->whereHas('category', fn ($q) => $q->where('slug', 'kids'))->count());
+        $this->assertSame(50, Product::query()->count());
+
+        // Size chips are removed from frontend product listing cards, while PDP retains size selection
+        $response->assertDontSee('<div class="card-size-chips">', false);
+        $response->assertSee('id="pdpSizePills"', false);
     }
 
-    public function test_collection_and_product_detail_pages_render_correctly(): void
+    public function test_collection_search_and_product_detail_pages_render_correctly(): void
     {
-        $this->get('/collections/suit-sets')
-            ->assertOk()
-            ->assertSee('Suit Sets');
+        $this->get('/collections/all')->assertOk()->assertSee('All');
+        $this->get('/collections/boys')->assertOk()->assertSee('Boys');
+        $this->get('/collections/womens')->assertOk()->assertSee("Women's");
+        $this->get('/collections/girls')->assertOk()->assertSee('Girls');
+        $this->get('/collections/kids')->assertOk()->assertSee('Kids');
 
-        $this->get('/collections/suit-sets/products/maroon-blush-embroidered-georgette-suit-set')
+        // Search route supports both category searches and product name searches
+        $this->get('/search?q=boys')
+            ->assertOk()
+            ->assertSee('performUnifiedSearch')
+            ->assertSee('submitDesktopSearchQuery')
+            ->assertSee('Boys Charcoal Fleece Pullover Winter Hoodie');
+
+        $this->get('/search?q=saree')
+            ->assertOk()
+            ->assertSee('Rewari Pink Handcrafted Pure Organza Saree');
+
+        $this->get('/collections/womens/products/maroon-blush-embroidered-georgette-suit-set')
             ->assertOk()
             ->assertSee('Maroon Blush Embroidered Georgette Suit Set');
 
@@ -225,7 +255,7 @@ class AachhoPlatformTest extends TestCase
         $response->assertSee('1-Click Razorpay Global API Integration');
         $response->assertSee('1-Click Delivery Partner & Courier API Integration');
 
-        $category = Category::query()->where('slug', 'dresses')->firstOrFail();
+        $category = Category::query()->where('slug', 'girls')->firstOrFail();
         $createProdResponse = $this->post('/admin/products', [
             'title' => 'Jaipur Floral Handblock Cotton Dress',
             'vendor' => 'Aachho',

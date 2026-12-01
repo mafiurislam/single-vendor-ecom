@@ -145,14 +145,14 @@
 
         .search-box-wrap {
             position: relative;
-            width: 260px;
+            width: 310px;
             max-width: 100%;
         }
 
         .st-search-input {
             width: 100%;
             height: 38px;
-            padding: 0 38px 0 14px;
+            padding: 0 64px 0 14px;
             border: 1px solid var(--colorBorder);
             border-radius: 4px;
             font-family: var(--fontBody);
@@ -168,13 +168,76 @@
             border-color: var(--colorBtnPrimary);
         }
 
-        .st-search-icon {
+        .st-search-clear-btn {
             position: absolute;
-            right: 11px;
+            right: 36px;
             top: 50%;
             transform: translateY(-50%);
-            color: #777;
-            pointer-events: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: none;
+            background: #eee;
+            color: #555;
+            font-size: 13px;
+            line-height: 1;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .st-search-icon {
+            position: absolute;
+            right: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: transparent;
+            color: #666;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 3px;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .st-search-icon:hover {
+            color: var(--colorBtnPrimary);
+            background: var(--colorCream);
+        }
+
+        .search-category-match {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 11px 14px;
+            background: var(--colorCream);
+            border-bottom: 1px solid #eedbc2;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .search-category-match:hover {
+            background: #fbead5;
+        }
+
+        .search-view-all-row {
+            display: block;
+            text-align: center;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--colorBtnPrimary);
+            background: #fffaf7;
+            border-top: 1px solid #f0e4d8;
+            cursor: pointer;
+        }
+
+        .search-view-all-row:hover {
+            background: var(--colorCream);
         }
 
         .search-dropdown {
@@ -1324,9 +1387,9 @@
         .subcat-circles-strip {
             display: flex;
             align-items: flex-start;
-            justify-content: flex-start;
+            justify-content: safe center;
             flex-wrap: nowrap;
-            gap: 20px;
+            gap: 28px;
             overflow-x: auto;
             scroll-behavior: smooth;
             scrollbar-width: none;
@@ -2880,17 +2943,19 @@
                         type="text"
                         id="stDesktopSearchBox"
                         class="st-search-input"
-                        placeholder="Search..."
+                        placeholder="Search Boys, Women's, Girls, Kids or products..."
                         autocomplete="off"
                         oninput="handleLiveSearch(this.value)"
                         onfocus="handleLiveSearch(this.value)"
+                        onkeydown="if(event.key==='Enter'){ event.preventDefault(); submitDesktopSearchQuery(); }"
                     >
-                    <span class="st-search-icon">
+                    <button type="button" id="desktopSearchClearBtn" class="st-search-clear-btn" onclick="clearDesktopSearchQuery()" title="Clear Search">&times;</button>
+                    <button type="button" class="st-search-icon" onclick="submitDesktopSearchQuery()" title="Search Products & Categories" aria-label="Search">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <circle cx="11" cy="11" r="8"></circle>
                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         </svg>
-                    </span>
+                    </button>
                     <div id="liveSearchDropdown" class="search-dropdown"></div>
                 </div>
             </div>
@@ -2953,7 +3018,7 @@
                     type="text"
                     id="stMobileSearchBox"
                     class="mobile-full-search-input"
-                    placeholder="Search suits, lehengas, sarees, kurtas, juttis..."
+                    placeholder="Search Boys, Women's, Girls, Kids, saree, shirt..."
                     autocomplete="off"
                     oninput="handleMobileLiveSearch(this.value)"
                     onfocus="handleMobileLiveSearch(this.value)"
@@ -3366,7 +3431,7 @@
                     <div class="filter-group">
                         <div class="filter-group-title">Size</div>
                         <div style="display:flex;flex-wrap:wrap;gap:6px;" id="filterSizeButtons">
-                            @foreach(['XS','S','M','L','XL','2XL','3XL','4XL','5XL','Free Size'] as $sz)
+                            @foreach(['XS','S','M','L','XL','2XL','28','30','32','34','2-3Y','4-5Y','6-7Y','8-9Y','10-11Y','Free Size'] as $sz)
                                 <button type="button" class="card-size-chip" onclick="toggleSizeFilter('{{ $sz }}', this)">{{ $sz }}</button>
                             @endforeach
                         </div>
@@ -3374,14 +3439,14 @@
 
                     <div class="filter-group">
                         <div class="filter-group-title">Max Price (₹)</div>
-                        <input type="range" id="filterMaxPrice" min="600" max="75000" step="500" value="75000" style="width:100%;accent-color:#d97676;" oninput="document.getElementById('filterPriceLabel').textContent='Up to ₹' + Number(this.value).toLocaleString('en-IN'); renderCollectionProducts();">
-                        <div id="filterPriceLabel" style="font-size:13px;color:#666;margin-top:4px;">Up to ₹75,000</div>
+                        <input type="range" id="filterMaxPrice" min="500" max="15000" step="250" value="15000" style="width:100%;accent-color:#d97676;" oninput="document.getElementById('filterPriceLabel').textContent='Up to ₹' + Number(this.value).toLocaleString('en-IN'); renderCollectionProducts();">
+                        <div id="filterPriceLabel" style="font-size:13px;color:#666;margin-top:4px;">Up to ₹15,000</div>
                     </div>
 
                     <div class="filter-group">
                         <div class="filter-group-title">Fabric</div>
                         <div style="display:grid;gap:6px;font-size:13.5px;">
-                            @foreach(['Chanderi', 'Georgette', 'Kota Doria', 'Pure Silk Organza', 'Pure Cotton'] as $fab)
+                            @foreach(['Cotton', 'Denim', 'Fleece', 'Chanderi', 'Silk', 'Georgette', 'Chiffon', 'Wool'] as $fab)
                                 <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
                                     <input type="radio" name="fabric_filter" value="{{ $fab }}" onchange="renderCollectionProducts()">
                                     <span>{{ $fab }}</span>
@@ -3437,7 +3502,7 @@
             <div class="pdp-container">
                 <div style="font-size:13px;color:#888;margin-bottom:16px;">
                     <a href="/" onclick="return navigateSPA(event, 'home')">Home</a> &gt;
-                    <a href="/collections/suit-sets" id="pdpBreadcrumbCat" onclick="return navigateSPA(event, 'collection', {collectionSlug: currentPdpCategorySlug})">Suit Set</a> &gt;
+                    <a href="/collections/all" id="pdpBreadcrumbCat" onclick="return navigateSPA(event, 'collection', {collectionSlug: currentPdpCategorySlug})">All</a> &gt;
                     <span id="pdpBreadcrumbTitle">Product</span>
                 </div>
 
@@ -3986,16 +4051,13 @@
             <div class="footer-col">
                 <h4>Top Categories</h4>
                 <ul>
-                    <li><a href="/collections/suit-sets" onclick="return navigateSPA(event, 'collection', {collectionSlug: 'suit-sets'})">Salwar Suit Sets</a></li>
-                    <li><a href="/collections/saree" onclick="return navigateSPA(event, 'collection', {collectionSlug: 'saree'})">Sarees</a></li>
-                    <li><a href="/collections/kurta-set" onclick="return navigateSPA(event, 'collection', {collectionSlug: 'kurta-set'})">Women Kurta Sets</a></li>
-                    <li><a href="/collections/lehenga-set" onclick="return navigateSPA(event, 'collection', {collectionSlug: 'lehenga-set'})">Lehengas</a></li>
-                    <li><a href="/collections/dresses" onclick="return navigateSPA(event, 'collection', {collectionSlug: 'dresses'})">Dresses</a></li>
-                    <li><a href="/collections/mens-shirts" onclick="return navigateSPA(event, 'collection', {collectionSlug: 'mens-shirts'})">Men's Shirts</a></li>
-                    <li><a href="/collections/mens-kurta" onclick="return navigateSPA(event, 'collection', {collectionSlug: 'mens-kurta'})">Men's Kurta</a></li>
-                    <li><a href="/collections/juttis" onclick="return navigateSPA(event, 'collection', {collectionSlug: 'juttis'})">Juttis</a></li>
-                    <li><a href="/collections/jewellery" onclick="return navigateSPA(event, 'collection', {collectionSlug: 'jewellery'})">Jewellery</a></li>
-                    <li><a href="/collections/footwear" onclick="return navigateSPA(event, 'collection', {collectionSlug: 'footwear'})">Footwear</a></li>
+                    @foreach($topNavCategories as $footCat)
+                        <li>
+                            <a href="/collections/{{ $footCat->slug }}" onclick="return navigateSPA(event, 'collection', {collectionSlug: '{{ $footCat->slug }}'})">
+                                {{ $footCat->name }}
+                            </a>
+                        </li>
+                    @endforeach
                 </ul>
             </div>
 
@@ -4134,8 +4196,9 @@
 
         let currentView = @json($initialView);
         let currentCollectionSlug = @json($initialCollectionSlug);
+        let currentSearchQuery = @json($initialSearchQuery ?? '');
         let currentProductSlug = @json($initialProductSlug);
-        let currentPdpCategorySlug = 'suit-sets';
+        let currentPdpCategorySlug = 'all';
         let currentSelectedSize = 'M';
         let currentPageSlug = @json($initialPageSlug);
         let activeSizeFilter = null;
@@ -4273,31 +4336,22 @@
             }
         }
 
-        // Build Product Card HTML matching Aachho's exact mobile 2-column & desktop 4-column card with RTS icon & coral SVG size bolts
+        // Build Clean Product Card HTML (Sizes are intentionally hidden on listing cards and shown only inside Product Detail Page)
         function buildProductCardHtml(product) {
             const isWished = wishlist.includes(product.id);
-            const sizes = Array.isArray(product.sizes) && product.sizes.length ? product.sizes : ['XS','S','M','L','XL','2XL','3XL','4XL','5XL'];
-            const rtsSizes = Array.isArray(product.rts_sizes) ? product.rts_sizes : [];
-            const catSlug = product.category ? product.category.slug : 'suit-sets';
+            const catSlug = product.category ? product.category.slug : 'all';
             const productUrl = `/collections/${catSlug}/products/${product.slug}`;
-
-            const boltSvg = `<svg class="bolt-svg" viewBox="0 0 10 14"><path d="M6 0L0 8h4.5L3.5 14 10 5.5H5.5L6 0z"/></svg>`;
-
-            const sizeChipsHtml = sizes.slice(0, 9).map(sz => {
-                const isRts = product.is_ready_to_ship || rtsSizes.includes(sz);
-                return `<span class="card-size-chip" onclick="event.stopPropagation(); quickAddToCart(${product.id}, '${sz}')" title="Quick Add Size ${sz}"><span>${sz}</span>${isRts ? boltSvg : ''}</span>`;
-            }).join('');
 
             const heartSvg = isWished
                 ? `<svg width="21" height="21" viewBox="0 0 24 24" fill="#d97676" stroke="#d97676" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`
                 : `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
 
-            const showNewBadge = product.badge && product.badge.toUpperCase() === 'NEW';
+            const badgeLabel = product.badge ? String(product.badge).trim().toUpperCase() : '';
 
             return `
                 <article class="product-card">
                     <div class="product-card-media" onclick="navigateView('product', {productSlug: '${product.slug}', collectionSlug: '${catSlug}'})">
-                        ${showNewBadge ? `<span class="card-badge-top-left">NEW</span>` : ''}
+                        ${badgeLabel ? `<span class="card-badge-top-left">${badgeLabel}</span>` : ''}
                         <button type="button" class="card-wishlist-btn ${isWished ? 'active' : ''}" onclick="toggleWishlistItem(${product.id}, event)" title="Add to Wishlist">
                             ${heartSvg}
                         </button>
@@ -4307,7 +4361,7 @@
                         <a href="${productUrl}" class="product-card-title" onclick="return navigateSPA(event, 'product', {productSlug: '${product.slug}', collectionSlug: '${catSlug}'})">
                             ${product.title}
                         </a>
-                        <div class="product-card-vendor">${product.vendor || 'Aachho'}</div>
+                        <div class="product-card-vendor">${product.vendor || (product.category ? product.category.name : 'Aachho')}</div>
                         <div class="product-card-price-row">
                             <span class="price-sale">${formatINR(product.price)}</span>
                             ${product.compare_at_price > product.price ? `<span class="price-compare">${formatINR(product.compare_at_price)}</span>` : ''}
@@ -4318,18 +4372,182 @@
                                 <img src="${AACHHO_DATA.rtsIconUrl}" alt="READY TO SHIP">
                             </div>
                         ` : ''}
-                        <div class="card-size-chips">${sizeChipsHtml}</div>
-                        <button type="button" class="card-mobile-add-btn" onclick="event.stopPropagation(); quickAddToCart(${product.id}, '${sizes.includes('M') ? 'M' : sizes[0]}')">
-                            <span>+ Add to Bag</span>
+                        <button type="button" class="card-mobile-add-btn" onclick="event.stopPropagation(); navigateView('product', {productSlug: '${product.slug}', collectionSlug: '${catSlug}'})">
+                            <span>View Product</span>
                         </button>
                     </div>
                 </article>
             `;
         }
 
+        function normalizeSearchText(str) {
+            return String(str || '')
+                .toLowerCase()
+                .replace(/['’`]/g, '')
+                .replace(/[^a-z0-9\s-]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function getSearchTokenVariants(token) {
+            const t = normalizeSearchText(token);
+            if (!t) return [];
+            const variants = new Set([t]);
+            const aliasMap = {
+                boy: ['boys', 'boy'],
+                boys: ['boys', 'boy'],
+                women: ['womens', 'women', 'woman'],
+                womens: ['womens', 'women', 'woman'],
+                woman: ['womens', 'women', 'woman'],
+                ladies: ['womens', 'women'],
+                lady: ['womens', 'women'],
+                girl: ['girls', 'girl'],
+                girls: ['girls', 'girl'],
+                kid: ['kids', 'kid', 'child', 'children'],
+                kids: ['kids', 'kid', 'child', 'children'],
+                child: ['kids', 'kid'],
+                children: ['kids', 'kid'],
+                sari: ['saree', 'sarees', 'sari'],
+                saree: ['saree', 'sarees', 'sari'],
+                sarees: ['saree', 'sarees', 'sari'],
+                pant: ['pant', 'pants', 'jeans', 'chino', 'jogger', 'trouser'],
+                pants: ['pant', 'pants', 'jeans', 'chino', 'jogger', 'trouser'],
+                tshirt: ['t-shirt', 'tshirt', 'tee', 'shirt'],
+                tshirts: ['t-shirt', 'tshirt', 'tee', 'shirt'],
+                blouse: ['blouse', 'blouses'],
+                blouses: ['blouse', 'blouses'],
+                shirt: ['shirt', 'shirts'],
+                shirts: ['shirt', 'shirts'],
+                jacket: ['jacket', 'jackets', 'coat', 'overcoat'],
+                jackets: ['jacket', 'jackets', 'coat', 'overcoat'],
+                frock: ['frock', 'frocks', 'dress', 'dresses'],
+                frocks: ['frock', 'frocks', 'dress', 'dresses'],
+                dress: ['dress', 'dresses', 'frock'],
+                dresses: ['dress', 'dresses', 'frock'],
+                sweater: ['sweater', 'sweaters', 'cardigan', 'knit'],
+                sweaters: ['sweater', 'sweaters', 'cardigan', 'knit'],
+                hoodie: ['hoodie', 'hoodies', 'sweatshirt'],
+                hoodies: ['hoodie', 'hoodies', 'sweatshirt'],
+            };
+            if (aliasMap[t]) {
+                aliasMap[t].forEach(v => variants.add(v));
+            }
+            if (t.endsWith('es') && t.length > 3) variants.add(t.slice(0, -2));
+            if (t.endsWith('s') && t.length > 2) variants.add(t.slice(0, -1));
+            else if (t.length > 2) variants.add(t + 's');
+            return Array.from(variants);
+        }
+
+        function findCategoryBySearchQuery(rawQuery) {
+            const q = normalizeSearchText(rawQuery);
+            if (!q) return null;
+
+            const queryVariants = new Set([q, ...getSearchTokenVariants(q)]);
+
+            // 1. Exact category name/slug/alias match
+            for (const cat of AACHHO_DATA.categories) {
+                const catName = normalizeSearchText(cat.name);
+                const catSlug = normalizeSearchText(cat.slug);
+                const catVariants = new Set([
+                    catName,
+                    catSlug,
+                    ...getSearchTokenVariants(catName),
+                    ...getSearchTokenVariants(catSlug),
+                ]);
+                for (const qv of queryVariants) {
+                    if (catVariants.has(qv)) {
+                        return cat;
+                    }
+                }
+            }
+
+            // 2. Partial match when query is a single word matching category prefix (e.g. "wom", "gir")
+            if (!q.includes(' ') && q.length >= 3) {
+                const prefixMatch = AACHHO_DATA.categories.find(cat =>
+                    normalizeSearchText(cat.name).startsWith(q) || normalizeSearchText(cat.slug).startsWith(q)
+                );
+                if (prefixMatch) {
+                    return prefixMatch;
+                }
+            }
+
+            return null;
+        }
+
+        function performUnifiedSearch(rawQuery) {
+            const trimmed = String(rawQuery || '').trim();
+            const qNorm = normalizeSearchText(trimmed);
+            if (!qNorm) {
+                return { query: trimmed, matchedCategory: null, products: [] };
+            }
+
+            const matchedCategory = findCategoryBySearchQuery(trimmed);
+            if (matchedCategory) {
+                const catProducts = filterProductsByCollectionSlug(matchedCategory.slug);
+                return {
+                    query: trimmed,
+                    matchedCategory: matchedCategory,
+                    products: catProducts,
+                };
+            }
+
+            const tokens = qNorm.split(' ').filter(Boolean);
+            const scored = [];
+
+            for (const p of AACHHO_DATA.products) {
+                const titleNorm = normalizeSearchText(p.title);
+                const catNameNorm = normalizeSearchText(p.category ? p.category.name : '');
+                const catSlugNorm = normalizeSearchText(p.category ? p.category.slug : '');
+                const searchable = [
+                    titleNorm,
+                    catNameNorm,
+                    catSlugNorm,
+                    normalizeSearchText(p.pattern),
+                    normalizeSearchText(p.fabric),
+                    normalizeSearchText(p.color),
+                    normalizeSearchText(p.occasion),
+                    normalizeSearchText(p.technique),
+                    normalizeSearchText(p.vendor),
+                    normalizeSearchText(p.sku),
+                    normalizeSearchText(p.badge),
+                ].join(' ');
+
+                const allTokensMatch = tokens.every(tok => {
+                    const variants = getSearchTokenVariants(tok);
+                    return variants.some(v => searchable.includes(v));
+                });
+
+                if (!allTokensMatch) continue;
+
+                let score = 10;
+                if (titleNorm === qNorm) score += 100;
+                else if (titleNorm.startsWith(qNorm)) score += 60;
+                else if (titleNorm.includes(qNorm)) score += 40;
+                if (tokens.every(tok => getSearchTokenVariants(tok).some(v => titleNorm.includes(v)))) {
+                    score += 30;
+                }
+                if (tokens.some(tok => getSearchTokenVariants(tok).some(v => catNameNorm.includes(v) || catSlugNorm.includes(v)))) {
+                    score += 15;
+                }
+
+                scored.push({ product: p, score });
+            }
+
+            scored.sort((a, b) => b.score - a.score || a.product.id - b.product.id);
+
+            return {
+                query: trimmed,
+                matchedCategory: null,
+                products: scored.map(s => s.product),
+            };
+        }
+
         function filterProductsByCollectionSlug(slug) {
             if (!slug || slug === 'all') {
                 return AACHHO_DATA.products;
+            }
+            if (slug === 'search') {
+                return performUnifiedSearch(currentSearchQuery).products;
             }
             if (slug === 'wishlist') {
                 return AACHHO_DATA.products.filter(p => wishlist.includes(p.id));
@@ -4347,78 +4565,25 @@
                     validIds.includes(Number(p.category_id)) ||
                     (p.category && validIds.includes(Number(p.category.id)))
                 );
-            } else {
-                directMatches = AACHHO_DATA.products.filter(p => p.category && p.category.slug === slug);
+                return directMatches;
             }
 
-            const mergeUnique = (arrA, arrB) => {
-                const seen = new Set();
-                return [...arrA, ...arrB].filter(item => {
-                    if (seen.has(item.id)) return false;
-                    seen.add(item.id);
-                    return true;
-                });
-            };
-
-            if (slug === 'sos-sale') {
-                const saleList = AACHHO_DATA.products.filter(p => p.is_on_sale || p.discount_percent > 0);
-                return mergeUnique(directMatches, saleList.length ? saleList : AACHHO_DATA.products);
-            }
-            if (slug === 'new-arrivals') {
-                const newList = AACHHO_DATA.products.filter(p => p.is_new_arrival);
-                const merged = mergeUnique(directMatches, newList);
-                return merged.length ? merged : AACHHO_DATA.products.slice(0, 12);
-            }
-            if (slug === 'ready-to-ship') {
-                const rtsList = AACHHO_DATA.products.filter(p => p.is_ready_to_ship);
-                return mergeUnique(directMatches, rtsList);
-            }
-            if (slug === 'bestseller-100-days') {
-                const bestList = AACHHO_DATA.products.filter(p => p.is_bestseller);
-                const merged = mergeUnique(directMatches, bestList);
-                return merged.length ? merged : AACHHO_DATA.products.slice(0, 12);
-            }
-            if (slug === 'luxe' || slug === 'luxe-sarees' || slug === 'saree') {
-                const luxeList = AACHHO_DATA.products.filter(p => p.vendor === 'Baijilal' || (p.category && p.category.slug === 'luxe-sarees'));
-                const merged = mergeUnique(directMatches, luxeList);
-                return merged.length ? merged : AACHHO_DATA.products.slice(16, 20);
-            }
-            if (slug === 'mens-wear' || slug === 'mens-kurta' || slug === 'mens-shirts') {
-                const menList = AACHHO_DATA.products.filter(p => p.category && (p.category.slug === 'mens-kurta' || p.category.slug === 'mens-shirts'));
-                const merged = mergeUnique(directMatches, menList);
-                return merged.length ? merged : AACHHO_DATA.products.slice(20, 24);
-            }
-
+            directMatches = AACHHO_DATA.products.filter(p => p.category && p.category.slug === slug);
             if (directMatches.length > 0) {
                 return directMatches;
             }
 
-            // Keyword fallback for seeded technique/style categories without direct product rows
-            const keyword = slug.replace(/-/g, ' ').toLowerCase();
-            const keywordMatches = AACHHO_DATA.products.filter(p =>
-                (p.title || '').toLowerCase().includes(keyword) ||
-                (p.technique || '').toLowerCase().includes(keyword) ||
-                (p.fabric || '').toLowerCase().includes(keyword) ||
-                (p.pattern || '').toLowerCase().includes(keyword)
-            );
-            if (keywordMatches.length > 0) {
-                return keywordMatches;
+            if (slug === 'sos-sale') {
+                return AACHHO_DATA.products.filter(p => p.is_on_sale || p.discount_percent > 0);
             }
-
-            // If it is a newly created custom category with 0 products yet, return empty array or if seeded demo subcat return sample products
-            const defaultSeededSlugs = [
-                'suit-sets','kurta-set','lehenga-set','saree','sharara','ethnic-coord-set','blouse',
-                'dresses','coord-set','top-shirts','cotton-pants','linen-pants','loungewear',
-                'velvet-suits','suzani-jackets','shawls','gota-patti-suit','embroidered-suits',
-                'printed','handpainted-suit-set','genz-fits','all-aachho-everyday','mens-kurta',
-                'mens-shirts','kids-ethnic-wear','kids-western-wear','kids-loungewear',
-                'kolhapuri','juttis','casual-flats','heels','mules','loafers','potlis',
-                'sling-bags','tote-bags','baguette-bags','shoulder-bags','earrings','necklace',
-                'bangles','anklets','maang-tikka','home-furnishing','womens-wear','kids-wear',
-                'footwear','bags','jewellery'
-            ];
-            if (defaultSeededSlugs.includes(slug)) {
-                return AACHHO_DATA.products.slice(0, 12);
+            if (slug === 'new-arrivals') {
+                return AACHHO_DATA.products.filter(p => p.is_new_arrival);
+            }
+            if (slug === 'ready-to-ship') {
+                return AACHHO_DATA.products.filter(p => p.is_ready_to_ship);
+            }
+            if (slug === 'bestseller-100-days') {
+                return AACHHO_DATA.products.filter(p => p.is_bestseller);
             }
 
             return [];
@@ -4589,8 +4754,8 @@
                             <span style="font-size:11px;background:#d97676;color:#fff;padding:2px 7px;border-radius:10px;width:fit-content;margin-bottom:6px;">▶ Watch &amp; Shop</span>
                             <div style="font-size:13px;font-weight:500;line-height:1.25;margin-bottom:4px;">${p.title}</div>
                             <div style="font-size:14px;font-weight:600;">${formatINR(p.price)}</div>
-                            <button type="button" onclick="event.stopPropagation(); quickAddToCart(${p.id}, 'M')" style="margin-top:8px;width:100%;padding:7px;background:#fff;color:#1a1a1a;border:none;border-radius:3px;font-size:11.5px;font-weight:600;text-transform:uppercase;">
-                                Show product options
+                            <button type="button" onclick="event.stopPropagation(); navigateView('product', {productSlug: '${p.slug}'})" style="margin-top:8px;width:100%;padding:7px;background:#fff;color:#1a1a1a;border:none;border-radius:3px;font-size:11.5px;font-weight:600;text-transform:uppercase;">
+                                View Product &amp; Sizes
                             </button>
                         </div>
                     </div>
@@ -4598,15 +4763,39 @@
             }
         }
 
-        function renderCollectionView(slug) {
-            currentCollectionSlug = slug || 'suit-sets';
+        function renderCollectionView(slug, searchQuery = null) {
+            currentCollectionSlug = slug || 'all';
+            if (currentCollectionSlug === 'search') {
+                if (searchQuery !== null) {
+                    currentSearchQuery = String(searchQuery).trim();
+                }
+            } else {
+                currentSearchQuery = '';
+            }
+
             const cat = AACHHO_DATA.categories.find(c => c.slug === currentCollectionSlug);
-            const title = slug === 'wishlist' ? 'My Wishlist' : (cat ? cat.name : currentCollectionSlug.replace(/-/g, ' '));
+            let title = 'All Products';
+            let description = `Showing all available products. Fast dispatch and 100% quality guaranteed.`;
+
+            if (currentCollectionSlug === 'search') {
+                title = currentSearchQuery ? `Search: "${currentSearchQuery}"` : 'Search Products';
+                description = currentSearchQuery
+                    ? `Showing available products matching "${currentSearchQuery}" across all categories.`
+                    : 'Search any category (All, Boys, Women\'s, Girls, Kids) or product name.';
+            } else if (currentCollectionSlug === 'wishlist') {
+                title = 'My Wishlist';
+                description = 'Your saved favourite products.';
+            } else if (cat) {
+                title = cat.name;
+                description = cat.description || `Showing all products in ${cat.name}. Fast dispatch and 100% quality guaranteed.`;
+            } else {
+                title = currentCollectionSlug.replace(/-/g, ' ');
+                description = `Showing all products in ${title}. Fast dispatch and 100% quality guaranteed.`;
+            }
+
             document.getElementById('colBreadcrumbName').textContent = title;
             document.getElementById('colTitleH1').textContent = title;
-            document.getElementById('colDescriptionText').textContent = cat && cat.description
-                ? cat.description
-                : `Showing all products in ${title}. Fast dispatch and 100% quality guaranteed.`;
+            document.getElementById('colDescriptionText').textContent = description;
 
             // Reset restrictive filters on category switch so ALL products of the clicked category show up immediately
             activeSizeFilter = null;
@@ -4700,11 +4889,13 @@
                 btn.style.color = 'var(--colorTextBody)';
                 btn.style.borderColor = 'var(--colorBorder)';
             }
+            const highestCatalogPrice = Math.max(15000, ...AACHHO_DATA.products.map(p => Number(p.price) || 0));
             const price = document.getElementById('filterMaxPrice');
             if (price) {
-                price.value = '75000';
+                price.max = String(highestCatalogPrice);
+                price.value = String(highestCatalogPrice);
                 const lbl = document.getElementById('filterPriceLabel');
-                if (lbl) lbl.textContent = 'Up to ₹75,000';
+                if (lbl) lbl.textContent = 'Up to ₹' + Number(highestCatalogPrice).toLocaleString('en-IN');
             }
             const allFab = document.querySelector('input[name="fabric_filter"][value=""]');
             if (allFab) allFab.checked = true;
@@ -4741,20 +4932,26 @@
             }
             document.getElementById('collectionProductGrid').innerHTML = list.length
                 ? list.map(buildProductCardHtml).join('')
-                : `<div style="grid-column:span 4;text-align:center;padding:48px 16px;color:#777;background:#faf8f5;border:1px dashed var(--colorBorder);border-radius:10px;">
-                    <div style="font-size:16px;font-weight:500;color:var(--colorTextBody);margin-bottom:6px;">No products uploaded in this category yet</div>
-                    <div style="font-size:13.5px;margin-bottom:14px;">Add products to this category from the Admin Dashboard to display them here immediately.</div>
-                    <a href="{{ route('admin.dashboard', ['tab' => 'products']) }}" class="btn-aachho-primary" style="padding:9px 18px;font-size:12.5px;">➕ Upload Products in Admin</a>
-                </div>`;
+                : (currentCollectionSlug === 'search'
+                    ? `<div style="grid-column:span 4;text-align:center;padding:48px 16px;color:#777;background:#faf8f5;border:1px dashed var(--colorBorder);border-radius:10px;">
+                        <div style="font-size:16px;font-weight:500;color:var(--colorTextBody);margin-bottom:6px;">No products found for "${escapeHtml(currentSearchQuery)}"</div>
+                        <div style="font-size:13.5px;margin-bottom:14px;">Try searching for Boys, Women's, Girls, Kids, Saree, Blouse, Shirt, Pant, Jacket, or Frock.</div>
+                        <button type="button" onclick="navigateView('collection', {collectionSlug: 'all'})" class="btn-aachho-primary" style="padding:9px 18px;font-size:12.5px;">Browse All Products</button>
+                    </div>`
+                    : `<div style="grid-column:span 4;text-align:center;padding:48px 16px;color:#777;background:#faf8f5;border:1px dashed var(--colorBorder);border-radius:10px;">
+                        <div style="font-size:16px;font-weight:500;color:var(--colorTextBody);margin-bottom:6px;">No products uploaded in this category yet</div>
+                        <div style="font-size:13.5px;margin-bottom:14px;">Add products to this category from the Admin Dashboard to display them here immediately.</div>
+                        <a href="{{ route('admin.dashboard', ['tab' => 'products']) }}" class="btn-aachho-primary" style="padding:9px 18px;font-size:12.5px;">➕ Upload Products in Admin</a>
+                    </div>`);
         }
 
         function renderProductDetailView(slug) {
-            const product = AACHHO_DATA.products.find(p => p.slug === slug) || AACHHO_DATA.products[8] || AACHHO_DATA.products[0];
+            const product = AACHHO_DATA.products.find(p => p.slug === slug) || AACHHO_DATA.products[0];
             if (!product) return;
             currentProductSlug = product.slug;
-            currentPdpCategorySlug = product.category ? product.category.slug : 'suit-sets';
+            currentPdpCategorySlug = product.category ? product.category.slug : 'all';
 
-            document.getElementById('pdpBreadcrumbCat').textContent = product.category ? product.category.name : 'Suit Set';
+            document.getElementById('pdpBreadcrumbCat').textContent = product.category ? product.category.name : 'All';
             document.getElementById('pdpBreadcrumbTitle').textContent = product.title;
             document.getElementById('pdpVendorLink').textContent = product.vendor || 'Aachho';
             document.getElementById('pdpTitleH1').textContent = product.title;
@@ -4786,8 +4983,9 @@
                 `;
             }).join('');
 
-            // Color swatches (sibling products)
-            const siblings = AACHHO_DATA.products.filter(p => p.id !== product.id).slice(0, 6);
+            // Color swatches (sibling products from same category first)
+            const sameCatSiblings = AACHHO_DATA.products.filter(p => p.id !== product.id && Number(p.category_id) === Number(product.category_id));
+            const siblings = (sameCatSiblings.length ? sameCatSiblings : AACHHO_DATA.products.filter(p => p.id !== product.id)).slice(0, 6);
             document.getElementById('pdpColorSwatches').innerHTML = siblings.map(s => `
                 <img src="${s.primary_image}" title="${s.title} (${s.color || ''})" onclick="navigateView('product', {productSlug: '${s.slug}'})" style="width:52px;height:66px;object-fit:cover;border-radius:3px;cursor:pointer;border:1px solid var(--colorBorder);">
             `).join('');
@@ -4827,8 +5025,9 @@
                 </div>
             `).join('');
 
-            // Related products
-            const related = AACHHO_DATA.products.filter(p => p.id !== product.id).slice(0, 4);
+            // Related products (same category first)
+            const relatedSameCat = AACHHO_DATA.products.filter(p => p.id !== product.id && Number(p.category_id) === Number(product.category_id));
+            const related = (relatedSameCat.length >= 4 ? relatedSameCat : AACHHO_DATA.products.filter(p => p.id !== product.id)).slice(0, 4);
             document.getElementById('pdpRelatedGrid').innerHTML = related.map(buildProductCardHtml).join('');
         }
 
@@ -5957,101 +6156,154 @@
             `;
         }
 
-        function clearMobileSearchQuery() {
-            const inp = document.getElementById('stMobileSearchBox');
-            const clr = document.getElementById('mobileSearchClearBtn');
-            const box = document.getElementById('mobileLiveSearchDropdown');
-            if (inp) inp.value = '';
-            if (clr) clr.style.display = 'none';
-            if (box) box.classList.remove('active');
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
-        function submitMobileSearchQuery() {
-            const inp = document.getElementById('stMobileSearchBox');
-            const q = (inp?.value || '').trim().toLowerCase();
+        function syncSearchInputs(value) {
+            const deskInp = document.getElementById('stDesktopSearchBox');
+            const mobInp = document.getElementById('stMobileSearchBox');
+            const deskClr = document.getElementById('desktopSearchClearBtn');
+            const mobClr = document.getElementById('mobileSearchClearBtn');
+            if (deskInp && deskInp.value !== value) deskInp.value = value;
+            if (mobInp && mobInp.value !== value) mobInp.value = value;
+            const hasVal = String(value || '').trim().length > 0;
+            if (deskClr) deskClr.style.display = hasVal ? 'inline-flex' : 'none';
+            if (mobClr) mobClr.style.display = hasVal ? 'inline-flex' : 'none';
+        }
+
+        function clearDesktopSearchQuery() {
+            syncSearchInputs('');
+            document.getElementById('liveSearchDropdown')?.classList.remove('active');
+            document.getElementById('mobileLiveSearchDropdown')?.classList.remove('active');
+        }
+
+        function clearMobileSearchQuery() {
+            clearDesktopSearchQuery();
+        }
+
+        function executeSearchSubmission(rawQuery) {
+            const q = String(rawQuery || '').trim();
+            document.getElementById('liveSearchDropdown')?.classList.remove('active');
+            document.getElementById('mobileLiveSearchDropdown')?.classList.remove('active');
+            syncSearchInputs(q);
+
+            if (!q) {
+                return;
+            }
+
+            const result = performUnifiedSearch(q);
+            if (result.matchedCategory) {
+                navigateView('collection', { collectionSlug: result.matchedCategory.slug });
+                showAppToast(`Showing all ${result.products.length} products in ${result.matchedCategory.name}`);
+                return;
+            }
+
+            navigateView('collection', { collectionSlug: 'search', searchQuery: q });
+            showAppToast(
+                result.products.length
+                    ? `Found ${result.products.length} product(s) for "${q}"`
+                    : `No matching products found for "${q}"`
+            );
+        }
+
+        function submitDesktopSearchQuery() {
+            const inp = document.getElementById('stDesktopSearchBox');
+            const q = (inp?.value || '').trim();
             if (!q) {
                 inp?.focus();
                 return;
             }
-            const matchedCat = AACHHO_DATA.categories.find(c =>
-                c.name.toLowerCase().includes(q) || c.slug.toLowerCase().includes(q)
-            );
-            if (matchedCat) {
-                document.getElementById('mobileLiveSearchDropdown')?.classList.remove('active');
-                navigateView('collection', { collectionSlug: matchedCat.slug });
+            executeSearchSubmission(q);
+        }
+
+        function submitMobileSearchQuery() {
+            const inp = document.getElementById('stMobileSearchBox');
+            const q = (inp?.value || '').trim();
+            if (!q) {
+                inp?.focus();
                 return;
             }
-            const matchedProd = AACHHO_DATA.products.find(p =>
-                p.title.toLowerCase().includes(q) ||
-                (p.color || '').toLowerCase().includes(q) ||
-                (p.fabric || '').toLowerCase().includes(q)
-            );
-            if (matchedProd) {
-                document.getElementById('mobileLiveSearchDropdown')?.classList.remove('active');
-                navigateView('product', { productSlug: matchedProd.slug });
-            } else {
-                handleMobileLiveSearch(q);
+            executeSearchSubmission(q);
+        }
+
+        function renderSearchDropdownHtml(rawQuery, dropdownId) {
+            const result = performUnifiedSearch(rawQuery);
+            const escapedQ = escapeHtml(result.query);
+            let html = '';
+
+            if (result.matchedCategory) {
+                const cat = result.matchedCategory;
+                html += `
+                    <div class="search-category-match" onclick="document.getElementById('${dropdownId}').classList.remove('active'); navigateView('collection', {collectionSlug: '${cat.slug}'});">
+                        <div>
+                            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--colorBtnPrimary);font-weight:700;">Category Match</div>
+                            <div style="font-size:14px;font-weight:600;color:var(--colorTextBody);">${escapeHtml(cat.name)} (${result.products.length} products)</div>
+                        </div>
+                        <span style="font-size:12.5px;font-weight:600;color:var(--colorBtnPrimary);">View All →</span>
+                    </div>
+                `;
             }
+
+            if (result.products.length > 0) {
+                html += result.products.slice(0, 7).map(p => {
+                    const catName = p.category ? p.category.name : 'Fashion';
+                    const catSlug = p.category ? p.category.slug : 'all';
+                    return `
+                        <div class="search-result-item" onclick="document.getElementById('${dropdownId}').classList.remove('active'); navigateView('product', {productSlug: '${p.slug}', collectionSlug: '${catSlug}'});">
+                            <img src="${p.primary_image}" alt="${escapeHtml(p.title)}">
+                            <div style="min-width:0;flex:1;">
+                                <div style="font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.title)}</div>
+                                <div style="font-size:11.5px;color:#888;">${escapeHtml(catName)}</div>
+                                <div style="font-size:13px;color:var(--colorBtnPrimary);font-weight:600;">${formatINR(p.price)} ${p.compare_at_price > p.price ? `<span style="color:#999;text-decoration:line-through;font-weight:300;font-size:11.5px;">${formatINR(p.compare_at_price)}</span>` : ''}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                if (!result.matchedCategory) {
+                    html += `
+                        <div class="search-view-all-row" data-query="${escapedQ}" onclick="executeSearchSubmission(this.dataset.query)">
+                            View all ${result.products.length} matching product${result.products.length === 1 ? '' : 's'} for "${escapedQ}" →
+                        </div>
+                    `;
+                }
+            } else {
+                html = `<div style="padding:14px;font-size:13.5px;color:#777;">No products found for "${escapedQ}". Try Boys, Women's, Girls, Kids, Saree, Shirt, Pant or Jacket.</div>`;
+            }
+
+            return html;
         }
 
         function handleMobileLiveSearch(query) {
             const box = document.getElementById('mobileLiveSearchDropdown');
-            const clr = document.getElementById('mobileSearchClearBtn');
-            const q = (query || '').trim().toLowerCase();
-            if (clr) clr.style.display = q.length > 0 ? 'inline-flex' : 'none';
+            syncSearchInputs(query);
+            const q = String(query || '').trim();
             if (!q) {
                 box?.classList.remove('active');
                 return;
             }
-            const matches = AACHHO_DATA.products.filter(p =>
-                p.title.toLowerCase().includes(q) ||
-                (p.color || '').toLowerCase().includes(q) ||
-                (p.fabric || '').toLowerCase().includes(q) ||
-                (p.technique || '').toLowerCase().includes(q)
-            ).slice(0, 6);
-
-            box.innerHTML = matches.length
-                ? matches.map(p => `
-                    <div class="search-result-item" onclick="document.getElementById('mobileLiveSearchDropdown').classList.remove('active'); navigateView('product', {productSlug: '${p.slug}'});">
-                        <img src="${p.primary_image}" alt="${p.title}">
-                        <div>
-                            <div style="font-size:13.5px;font-weight:500;">${p.title}</div>
-                            <div style="font-size:13px;color:var(--colorBtnPrimary);font-weight:600;">${formatINR(p.price)} <span style="color:#999;text-decoration:line-through;font-weight:300;font-size:11.5px;">${formatINR(p.compare_at_price)}</span></div>
-                        </div>
-                    </div>
-                `).join('')
-                : `<div style="padding:12px;font-size:13px;color:#777;">No styles found for "${query}"</div>`;
+            if (!box) return;
+            box.innerHTML = renderSearchDropdownHtml(q, 'mobileLiveSearchDropdown');
             box.classList.add('active');
         }
 
-        // Live SearchTap Dropdown
+        // Live Desktop Search Dropdown (Supports Category Name & Product Name Search)
         function handleLiveSearch(query) {
             const box = document.getElementById('liveSearchDropdown');
-            const q = (query || '').trim().toLowerCase();
+            syncSearchInputs(query);
+            const q = String(query || '').trim();
             if (!q) {
-                box.classList.remove('active');
+                box?.classList.remove('active');
                 return;
             }
-            const matches = AACHHO_DATA.products.filter(p =>
-                p.title.toLowerCase().includes(q) ||
-                (p.color || '').toLowerCase().includes(q) ||
-                (p.fabric || '').toLowerCase().includes(q) ||
-                (p.technique || '').toLowerCase().includes(q)
-            ).slice(0, 7);
-
-            if (matches.length === 0) {
-                box.innerHTML = `<div style="padding:14px;font-size:13.5px;color:#777;">No styles found for "${query}"</div>`;
-            } else {
-                box.innerHTML = matches.map(p => `
-                    <div class="search-result-item" onclick="document.getElementById('liveSearchDropdown').classList.remove('active'); navigateView('product', {productSlug: '${p.slug}'});">
-                        <img src="${p.primary_image}" alt="${p.title}">
-                        <div>
-                            <div style="font-size:13.5px;font-weight:500;">${p.title}</div>
-                            <div style="font-size:13px;color:var(--colorBtnPrimary);font-weight:600;">${formatINR(p.price)} <span style="color:#999;text-decoration:line-through;font-weight:300;">${formatINR(p.compare_at_price)}</span></div>
-                        </div>
-                    </div>
-                `).join('');
-            }
+            if (!box) return;
+            box.innerHTML = renderSearchDropdownHtml(q, 'liveSearchDropdown');
             box.classList.add('active');
         }
 
@@ -6113,6 +6365,12 @@
                 btn.classList.toggle('active', btn.getAttribute('data-mob-nav') === activeMobTab);
             });
 
+            // Update Desktop Top Nav Active Category Highlight
+            const activeColSlug = viewName === 'collection' ? (params.collectionSlug || currentCollectionSlug) : '';
+            document.querySelectorAll('.header-nav-row .nav-link').forEach(link => {
+                link.classList.toggle('active', Boolean(activeColSlug && link.getAttribute('data-nav-slug') === activeColSlug));
+            });
+
             // Update Quick Story Pill Bar Active State
             let activePill = viewName === 'home' ? 'home' : (viewName === 'categories' ? 'categories' : (params.collectionSlug || currentCollectionSlug));
             document.querySelectorAll('#mobileAppPillStrip .app-story-pill').forEach(pill => {
@@ -6143,9 +6401,11 @@
 
         function navigateView(viewName, params = {}, pushHistory = true) {
             if (pushHistory && viewName === 'collection') {
-                const targetSlug = params.collectionSlug || currentCollectionSlug || 'suit-sets';
+                const targetSlug = params.collectionSlug || currentCollectionSlug || 'all';
                 const targetCat = AACHHO_DATA.categories.find(c => c.slug === targetSlug);
-                const catTitle = targetSlug === 'wishlist' ? 'Wishlist' : (targetCat ? targetCat.name : targetSlug.replace(/-/g, ' '));
+                const catTitle = targetSlug === 'search'
+                    ? `"${params.searchQuery || currentSearchQuery || ''}"`
+                    : (targetSlug === 'wishlist' ? 'Wishlist' : (targetCat ? targetCat.name : targetSlug.replace(/-/g, ' ')));
                 triggerCategoryReloadOverlay(`Loading ${catTitle} products...`);
             }
 
@@ -6160,12 +6420,14 @@
                 document.getElementById('view-home').style.display = 'block';
                 url = '/';
             } else if (viewName === 'collection') {
-                const slug = params.collectionSlug || currentCollectionSlug || 'suit-sets';
+                const slug = params.collectionSlug || currentCollectionSlug || 'all';
                 document.getElementById('view-collection').style.display = 'block';
-                renderCollectionView(slug);
-                url = `/collections/${slug}`;
+                renderCollectionView(slug, params.searchQuery !== undefined ? params.searchQuery : (slug === 'search' ? currentSearchQuery : null));
+                url = slug === 'search' && currentSearchQuery
+                    ? `/search?q=${encodeURIComponent(currentSearchQuery)}`
+                    : `/collections/${slug}`;
             } else if (viewName === 'product') {
-                const slug = params.productSlug || currentProductSlug || 'maroon-blush-embroidered-georgette-suit-set';
+                const slug = params.productSlug || currentProductSlug || (AACHHO_DATA.products[0]?.slug || '');
                 const colSlug = params.collectionSlug || currentPdpCategorySlug;
                 document.getElementById('view-product').style.display = 'block';
                 renderProductDetailView(slug);
@@ -6198,7 +6460,8 @@
 
             updateMobileAppNavigationState(viewName, params);
 
-            if (pushHistory && window.location.pathname !== url) {
+            const currentFullUrl = window.location.pathname + window.location.search;
+            if (pushHistory && currentFullUrl !== url) {
                 window.history.pushState({ viewName, params }, '', url);
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -6247,8 +6510,12 @@
             renderCategoriesExplorerView();
             renderCartUI();
             updateWishlistBadge();
+            if (currentSearchQuery) {
+                syncSearchInputs(currentSearchQuery);
+            }
             navigateView(currentView, {
                 collectionSlug: currentCollectionSlug,
+                searchQuery: currentSearchQuery,
                 productSlug: currentProductSlug,
                 orderNumber: @json($initialOrderNumber),
                 pageSlug: currentPageSlug

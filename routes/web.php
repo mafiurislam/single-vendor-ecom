@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 // Storefront Routes (Supports both full SPA navigation & direct SEO URLs matching aachho.com)
 Route::get('/', [StorefrontController::class, 'index'])->name('home');
 Route::get('/cart', [StorefrontController::class, 'index'])->name('cart');
+Route::get('/search', [StorefrontController::class, 'search'])->name('search');
 Route::get('/collections/{slug}', [StorefrontController::class, 'collection'])->name('collection.show');
 Route::get('/collections/{collectionSlug}/products/{productSlug}', [StorefrontController::class, 'collectionProduct'])->name('collection.product.show');
 Route::get('/products/{slug}', [StorefrontController::class, 'product'])->name('product.show');
